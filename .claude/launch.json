@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dev",
+      "runtimeExecutable": "/Users/catalinilie/Desktop/Catalin/he-cl2-proposal-drafter/start-dev.sh",
+      "runtimeArgs": [],
+      "port": 3000
+    }
+  ]
+}

@@ -22,19 +22,23 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
   const handleSave = () => {
     localStorage.setItem('anthropic_api_key', apiKey);
     setSaved(true);
-    setTimeout(() => onClose(), 800);
+    setTimeout(() => onClose(), 600);
   };
 
   if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50" onClick={onClose}>
-      <div className="bg-white rounded-2xl shadow-xl w-full max-w-md mx-4 p-6" onClick={(e) => e.stopPropagation()}>
-        <h2 className="text-lg font-semibold text-gray-900 mb-4">Settings</h2>
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4 overflow-hidden" onClick={(e) => e.stopPropagation()}>
+        {/* Header */}
+        <div className="bg-gradient-to-r from-eu-navy to-eu-blue px-6 py-4">
+          <h2 className="text-base font-bold text-white">Settings</h2>
+          <p className="text-xs text-blue-200/80">Configure your AI engine</p>
+        </div>
 
-        <div className="space-y-4">
+        <div className="p-6 space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-semibold text-gray-900 mb-1.5">
               Anthropic API Key
             </label>
             <input
@@ -42,28 +46,34 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
               value={apiKey}
               onChange={(e) => setApiKey(e.target.value)}
               placeholder="sk-ant-..."
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2.5 border border-eu-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-eu-accent bg-eu-lighter"
             />
-            <p className="text-xs text-gray-500 mt-1">
-              Your key is stored locally in your browser and never sent to our servers.
+            <p className="text-[11px] text-eu-muted mt-1.5 leading-relaxed">
+              Your key is stored locally in your browser and sent directly to Anthropic.
               Get a key at{' '}
-              <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+              <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer" className="text-eu-accent hover:underline font-medium">
                 console.anthropic.com
               </a>
             </p>
           </div>
+
+          <div className="bg-eu-light rounded-xl p-3 border border-eu-border">
+            <p className="text-xs font-semibold text-eu-navy mb-1">AI Engine</p>
+            <p className="text-[11px] text-eu-muted">Claude Sonnet 4 — optimised for proposal analysis and drafting</p>
+          </div>
         </div>
 
-        <div className="flex justify-end gap-2 mt-6">
+        <div className="flex justify-end gap-2 px-6 py-4 border-t border-eu-border bg-eu-lighter">
           <button
             onClick={onClose}
-            className="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+            className="px-4 py-2 text-sm text-eu-muted hover:bg-white rounded-xl transition-colors border border-eu-border"
           >
             Cancel
           </button>
           <button
             onClick={handleSave}
-            className="px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            disabled={!apiKey.trim()}
+            className="px-5 py-2 text-sm bg-eu-blue text-white rounded-xl hover:bg-eu-navy transition-colors font-semibold disabled:bg-gray-300 disabled:cursor-not-allowed"
           >
             {saved ? 'Saved!' : 'Save'}
           </button>
